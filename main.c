@@ -1,19 +1,3 @@
-/*
- * SISTEM PENGISI AIR OTOMATIS BERBASIS PID - STM32F411 (Black Pill), CMSIS register, tanpa HAL
- *
- * Sensor  : HC-SR04  Trig = PB0 (GPIO), Echo = PA1 (TIM2_CH2 input capture)
- * Aktuator: Servo MG995 di keran dispenser, sinyal PA6 = TIM3_CH1 (PWM 50 Hz)
- * Log     : USART1 TX = PA9, 115200 8N1 (opsional, lewat CP2102)
- * Indikator: LED on-board PC13 (aktif low) menyala saat keran terbuka
- * Clock   : HSI 16 MHz (default setelah reset)
- *
- * Cara kerja: sensor di atas wadah mengukur JARAK ke permukaan air.
- *   galat (mm) = jarak terukur - SETPOINT_MM   (positif = air belum penuh)
- *   PID mengubah galat menjadi sudut servo (bukaan keran).
- *   Galat <= CLOSE_BAND_MM  -> keran menutup;  galat >= OPEN_BAND_MM -> keran membuka lagi.
- *
- * MODE 0 = sistem penuh (PID)   MODE 1 = uji servo saja   MODE 2 = uji sensor saja (cetak jarak)
- */
 #include "stm32f4xx.h"
 #include <stdint.h>
 
